@@ -1,6 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect x="1" y="1" width="30" height="30" rx="7" fill="#1C1917" stroke="#3A332E" stroke-width="2" />
-  <rect x="6" y="6" width="6.5" height="20" rx="2" fill="#F08057" />
-  <rect x="14.5" y="6" width="11.5" height="6.5" rx="2" fill="#F08057" />
-  <rect x="14.5" y="14.5" width="8.5" height="6.5" rx="2" fill="#F08057" fill-opacity="0.65" />
+  <style>
+    .bg {
+      fill: #1C1917;
+      stroke: #3A332E;
+    }
+    .mark {
+      fill: #F08057;
+    }
+    @media (prefers-color-scheme: light) {
+      .bg {
+        fill: #FFFFFF;
+        stroke: #D6D0C6;
+      }
+      .mark {
+        fill: #C2410C;
+      }
+    }
+  </style>
+  <rect class="bg" x="1" y="1" width="30" height="30" rx="7" stroke-width="2" />
+  <rect class="mark" x="6" y="6" width="6.5" height="20" rx="2" />
+  <rect class="mark" x="14.5" y="6" width="11.5" height="6.5" rx="2" />
+  <rect class="mark" x="14.5" y="14.5" width="8.5" height="6.5" rx="2" fill-opacity="0.62" />
 </svg>
