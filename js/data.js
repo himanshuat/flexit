@@ -36,8 +36,8 @@ export const ALLOWED_ALIGN_SELF = [
 export const PROPERTY_INFO = {
     display: {
         title: 'display',
-        defaultVal: 'flex',
-        description: 'Turns the container into a flex formatting context (flex or inline-flex) so direct children lay out as flex items.',
+        defaultVal: 'block (div)',
+        description: 'Turns the container into a flex formatting context (flex or inline-flex) so direct children lay out as flex items. FLEXIT starts with flex enabled.',
     },
     'flex-direction': {
         title: 'flex-direction',
