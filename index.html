@@ -1,165 +1,577 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.css">
-    <title>FLEXIT | Flexbox Playground</title>
-    <link rel="shortcut icon" href="img/icon.png" type="image/x-icon">
+    <title>FLEXIT - Interactive CSS Flexbox Playground</title>
+    <meta name="description"
+        content="Experiment with CSS Flexbox properties visually in real time. Inspect parent and child rules, preview layout presets, copy clean CSS, and share configurations.">
+    <meta name="author" content="Himanshu Tegyalwar">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://himanshuat.github.io/flexit/">
 
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/css/all.css"
-        integrity="sha256-46qynGAkLSFpVbEBog43gvNhfrOj+BmwXdxFgVK/Kvc=" crossorigin="anonymous" />
+    <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
 
-    <!-- Fonts: Fugaz One & Montserrat -->
+    <!-- Open Graph & Social Meta -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="FLEXIT">
+    <meta property="og:url" content="https://himanshuat.github.io/flexit/">
+    <meta property="og:title" content="FLEXIT - Interactive CSS Flexbox Playground">
+    <meta property="og:description"
+        content="Visualize CSS Flexbox properties interactively, generate clean CSS, and share live layout configurations.">
+    <meta property="og:image" content="https://himanshuat.github.io/flexit/assets/og-preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt"
+        content="FLEXIT interactive CSS Flexbox playground preview with axis guides and generated CSS">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="FLEXIT - Interactive CSS Flexbox Playground">
+    <meta name="twitter:description"
+        content="Visualize CSS Flexbox properties interactively, generate clean CSS, and share live layout configurations.">
+    <meta name="twitter:image" content="https://himanshuat.github.io/flexit/assets/og-preview.png">
+    <meta name="twitter:image:alt" content="FLEXIT interactive CSS Flexbox playground preview">
+
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "FLEXIT",
+        "alternateName": "FLEXIT CSS Flexbox Playground",
+        "url": "https://himanshuat.github.io/flexit/",
+        "description": "An interactive CSS Flexbox playground for visualizing container and item rules, toggling axis guides, exporting clean CSS, and sharing layout configurations.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "author": {
+            "@type": "Person",
+            "name": "Himanshu Tegyalwar"
+        },
+        "image": "https://himanshuat.github.io/flexit/assets/og-preview.png"
+    }
+    </script>
+
+    <!-- Fonts: Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fugaz+One&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
 
-    <!-- CSS -->
-    <link rel="stylesheet" href="index.css">
+    <!-- Prevent theme flash before first paint -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('flexit-theme');
+                var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.dataset.theme = saved === 'light' || saved === 'dark'
+                    ? saved
+                    : (prefersDark ? 'dark' : 'light');
+            } catch (e) {
+                document.documentElement.dataset.theme = 'dark';
+            }
+        })();
+    </script>
+
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 
 <body>
-    <nav class="navbar">
-        <h1 class="logo">FLEXIT</h1>
-        <div id="toggle-theme"></div>
-    </nav>
-    <main id="grid">
-        <div id="main-container">
-            <div id="flex-container">
-                <div class="item" id="1">1</div>
-                <div class="item" id="2">2</div>
-                <div class="item selected accent" id="3">3</div>
-                <div class="item" id="4">4</div>
-            </div>
-        </div>
-        <div id="buttons">
-            <button class="btn" id="add-child"><i class="fas fa-plus"></i><span>Add Child</span></button>
-            <button class="btn" id="remove-child"><i class="fas fa-minus"></i><span>Remove Child</span></button>
-            <button class="btn" id="full-screen"><i class="fas fa-expand-arrows-alt"></i><span>Full
-                    Screen</span></button>
+    <div class="app-shell">
+        <!-- Top Navbar -->
+        <header class="navbar">
+            <a href="./" class="brand" aria-label="FLEXIT home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg class="icon-logo">
+                        <use href="assets/icons.svg#logo"></use>
+                    </svg>
+                </span>
+                <h1 class="brand-wordmark">FLEXIT<span class="sr-only"> - Interactive CSS Flexbox Playground</span></h1>
+            </a>
 
-        </div>
-        <div id="parent" class="properties">
-            <h2>Parent Styles</h2>
-            <div class="property-item">
-                <label for="display">display</label>
-                <select id="display">
-                    <option value="block">block [default]</option>
-                    <option value="flex">flex</option>
-                </select>
-            </div>
-            <div class="property-item">
-                <label for="align-content">align-content</label>
-                <select name="align-content" id="align-content">
-                    <option value="stretch">stretch [default]</option>
-                    <option value="center">center</option>
-                    <option value="flex-start">flex-start</option>
-                    <option value="flex-end">flex-end</option>
-                    <option value="space-between">space-between</option>
-                    <option value="space-around">space-around</option>
-                    <option value="space-evenly">space-evenly</option>
-                </select>
-            </div>
-            <div class="property-item">
-                <label for="align-items">align-items</label>
-                <select name="align-items" id="align-items">
-                    <option value="stretch">stretch [default]</option>
-                    <option value="center">center</option>
-                    <option value="flex-start">flex-start</option>
-                    <option value="flex-end">flex-end</option>
-                    <option value="baseline">baseline</option>
-                </select>
-            </div>
-            <div class="property-item">
-                <label for="justify-content">justify-content</label>
-                <select name="justify-content" id="justify-content">
-                    <option value="flex-start">flex-start [default]</option>
-                    <option value="flex-end">flex-end</option>
-                    <option value="center">center</option>
-                    <option value="space-between">space-between</option>
-                    <option value="space-around">space-around</option>
-                    <option value="space-evenly">space-evenly</option>
-                </select>
-            </div>
-            <div class="property-item">
-                <label for="flex-direction">flex-direction</label>
-                <select name="flex-direction" id="flex-direction">
-                    <option value="row">row [default]</option>
-                    <option value="row-reverse">row-reverse</option>
-                    <option value="column">column</option>
-                    <option value="column-reverse">column-reverse</option>
-                </select>
-            </div>
-            <div class="property-item">
-                <label for="flex-wrap">flex-wrap</label>
-                <select name="flex-wrap" id="flex-wrap">
-                    <option value="nowrap">nowrap [default]</option>
-                    <option value="wrap">wrap</option>
-                    <option value="wrap-reverse">wrap-reverse</option>
-                </select>
-            </div>
-        </div>
-        <div id="child" class="properties accent">
-            <h2>Child Styles<p>Click on any flex item to select it</p></h2>
-            
-            <div class="property-item">
-                <label for="align-self">align-self</label>
-                <select name="align-self" id="align-self">
-                    <option value="auto">auto [default]</option>
-                    <option value="stretch">stretch</option>
-                    <option value="center">center</option>
-                    <option value="flex-start">flex-start</option>
-                    <option value="flex-end">flex-end</option>
-                    <option value="baseline">baseline</option>
-                </select>
-            </div>
-            <div class="property-item">
-                <label for="order">order</label>
-                <input type="number" id="order" placeholder="default: 0">
-            </div>
-            <div class="property-item flex-shorthand">
-                <label for="flex">flex</label>
-                <div id="flex">
-                    <div>
-                        <input type="number" id="flex-grow" placeholder="default: 0">
-                        <label for="flex-grow">flex-grow</label>
-                    </div>
-                    <div>
-                        <input type="number" id="flex-shrink" placeholder="default: 1">
-                        <label for="flex-shrink">flex-shrink</label>
-                    </div>
-                    <div>
-                        <input type="number" id="flex-basis" placeholder="default: auto">
-                        <label for="flex-basis">flex-basis</label>
+            <nav class="nav-actions" aria-label="Workspace actions">
+                <!-- Presets Dropdown -->
+                <div class="dropdown">
+                    <button id="presets-btn" type="button" class="btn btn-secondary" aria-haspopup="menu"
+                        aria-expanded="false" aria-controls="presets-menu" aria-label="Layout presets">
+                        <svg class="icon icon-mobile-only" aria-hidden="true">
+                            <use href="assets/icons.svg#presets"></use>
+                        </svg>
+                        <span class="btn-label-desktop">Presets</span>
+                        <svg class="icon icon-caret btn-label-desktop" aria-hidden="true">
+                            <use href="assets/icons.svg#chevron"></use>
+                        </svg>
+                    </button>
+
+                    <div id="presets-menu" class="dropdown-menu" role="menu" hidden>
+                        <button type="button" role="menuitem" class="dropdown-item" data-preset="center">
+                            <span class="dropdown-title">Perfect Center</span>
+                            <span class="dropdown-desc">Center items on both axes</span>
+                        </button>
+                        <button type="button" role="menuitem" class="dropdown-item" data-preset="navbar">
+                            <span class="dropdown-title">Navbar</span>
+                            <span class="dropdown-desc">Space-between horizontal bar</span>
+                        </button>
+                        <button type="button" role="menuitem" class="dropdown-item" data-preset="sidebar">
+                            <span class="dropdown-title">Sidebar</span>
+                            <span class="dropdown-desc">Fixed rail with fluid main pane</span>
+                        </button>
+                        <button type="button" role="menuitem" class="dropdown-item" data-preset="cards">
+                            <span class="dropdown-title">Wrapping Cards</span>
+                            <span class="dropdown-desc">Multi-row responsive flex grid</span>
+                        </button>
                     </div>
                 </div>
-            </div>
-        </div>
-    </main>
-    <footer class="footer">
-        <p>Engineered with love by <a href="https://github.com/himanshuat" target="_blank">Himanshu Tegyalwar</a></p>
-        <div class="social">
-            <a href="https://www.facebook.com/himanshu.tegyalwar" target="_blank">
-                <i class="fab fa-facebook"></i>
-            </a>
-            <a href="https://www.instagram.com/mr_smart_0846" target="_blank">
-                <i class="fab fa-instagram"></i>
-            </a>
-            <a href="https://twitter.com/himanshuat_" target="_blank">
-                <i class="fab fa-twitter"></i>
-            </a>
-            <a href="https://www.linkedin.com/in/himanshu-tegyalwar" target="_blank">
-                <i class="fab fa-linkedin"></i>
-            </a>
-        </div>
-    </footer>
 
-    <!-- JavaScript -->
-    <script src="index.js"></script>
+                <!-- View Code Primary CTA -->
+                <button id="view-code-btn" type="button" class="btn btn-primary" aria-label="View generated CSS">
+                    <svg class="icon" aria-hidden="true">
+                        <use href="assets/icons.svg#code"></use>
+                    </svg>
+                    <span class="btn-label-desktop">View Code</span>
+                </button>
+
+                <span class="nav-divider" aria-hidden="true"></span>
+
+                <!-- Share -->
+                <button id="share-btn" type="button" class="btn btn-ghost" aria-label="Copy shareable link"
+                    title="Share link">
+                    <svg class="icon" aria-hidden="true">
+                        <use href="assets/icons.svg#share"></use>
+                    </svg>
+                    <span class="btn-label-wide">Share</span>
+                </button>
+
+                <!-- Reset -->
+                <button id="reset-btn" type="button" class="btn btn-ghost" aria-label="Reset playground"
+                    title="Reset playground">
+                    <svg class="icon" aria-hidden="true">
+                        <use href="assets/icons.svg#reset"></use>
+                    </svg>
+                    <span class="btn-label-wide">Reset</span>
+                </button>
+
+                <!-- Fullscreen (hidden on narrow mobile) -->
+                <button id="fullscreen-btn" type="button" class="btn btn-icon nav-fullscreen"
+                    aria-label="Enter fullscreen" title="Fullscreen">
+                    <svg class="icon icon-expand" aria-hidden="true">
+                        <use href="assets/icons.svg#expand"></use>
+                    </svg>
+                    <svg class="icon icon-compress" aria-hidden="true" hidden>
+                        <use href="assets/icons.svg#compress"></use>
+                    </svg>
+                </button>
+
+                <!-- Theme Toggle -->
+                <button id="theme-btn" type="button" class="btn btn-icon" aria-label="Switch to light mode"
+                    title="Toggle theme">
+                    <svg class="icon icon-sun" aria-hidden="true">
+                        <use href="assets/icons.svg#sun"></use>
+                    </svg>
+                    <svg class="icon icon-moon" aria-hidden="true">
+                        <use href="assets/icons.svg#moon"></use>
+                    </svg>
+                </button>
+            </nav>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+            <!-- Left Column: Playground -->
+            <section class="playground-area" aria-label="Flexbox Playground">
+                <div class="canvas-toolbar">
+                    <div class="toolbar-group">
+                        <button id="add-child-btn" type="button" class="btn btn-surface">
+                            <svg class="icon icon-accent" aria-hidden="true">
+                                <use href="assets/icons.svg#plus"></use>
+                            </svg>
+                            <span>Add <span class="label-child-word">Child</span></span>
+                        </button>
+                        <button id="remove-child-btn" type="button" class="btn btn-surface">
+                            <svg class="icon icon-muted" aria-hidden="true">
+                                <use href="assets/icons.svg#minus"></use>
+                            </svg>
+                            <span>Remove <span class="label-child-word">Child</span></span>
+                        </button>
+                    </div>
+
+                    <div class="switch-control">
+                        <label for="axes-toggle" class="switch-label">Show Axes</label>
+                        <button id="axes-toggle" type="button" role="switch" aria-checked="false" class="switch">
+                            <span class="switch-thumb" aria-hidden="true"></span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="canvas-frame" id="canvas-frame">
+                    <!-- Optional Axis Guides Overlay -->
+                    <div id="axes-overlay" class="axes-overlay" data-direction="row" hidden aria-hidden="true">
+                        <div class="axis-guide axis-horizontal">
+                            <span id="axis-top-label" class="axis-badge">Main Axis (row)</span>
+                            <span class="axis-line"></span>
+                        </div>
+                        <div class="axis-guide axis-vertical">
+                            <span id="axis-left-label" class="axis-badge">Cross Axis</span>
+                            <span class="axis-line"></span>
+                        </div>
+                    </div>
+
+                    <div class="canvas-scroll">
+                        <div id="flex-container" class="flex-container" role="region"
+                            aria-label="Flex container preview"></div>
+                        <div id="empty-state" class="empty-state" hidden>
+                            <p>No flex items in container.</p>
+                            <button id="empty-add-btn" type="button" class="btn btn-secondary">Add First Child</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mobile Segmented Switcher (hidden on tablet & desktop) -->
+            <div class="mobile-tabs" role="tablist" aria-label="Inspector sections">
+                <button id="tab-parent" type="button" role="tab" aria-selected="true" aria-controls="panel-parent"
+                    class="mobile-tab is-active">
+                    Parent Styles
+                </button>
+                <button id="tab-child" type="button" role="tab" aria-selected="false" aria-controls="panel-child"
+                    class="mobile-tab">
+                    <span id="tab-child-label">Child Styles • Item 3</span>
+                </button>
+            </div>
+
+            <!-- Right Column / Bottom Grid: Inspector Cards -->
+            <aside class="inspector" id="inspector" data-active-tab="parent" aria-label="CSS Flexbox Inspector">
+                <!-- Card 1: Parent Styles -->
+                <section id="panel-parent" class="panel" role="tabpanel" aria-labelledby="tab-parent">
+                    <header class="panel-header">
+                        <h2 class="panel-title">Parent Styles</h2>
+                        <code class="panel-selector">.flex-container</code>
+                    </header>
+
+                    <div class="control-grid">
+                        <div class="field">
+                            <div class="field-label-row">
+                                <label for="ctrl-display" class="field-label">display</label>
+                                <button type="button" class="info-btn" data-info="display"
+                                    aria-label="Info about display" aria-expanded="false">
+                                    <svg aria-hidden="true">
+                                        <use href="assets/icons.svg#info"></use>
+                                    </svg>
+                                </button>
+                            </div>
+                            <select id="ctrl-display" class="control-select" data-parent-prop="display">
+                                <option value="flex">flex</option>
+                                <option value="inline-flex">inline-flex</option>
+                                <option value="block">block</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <div class="field-label-row">
+                                <label for="ctrl-flex-direction" class="field-label">flex-direction</label>
+                                <button type="button" class="info-btn" data-info="flex-direction"
+                                    aria-label="Info about flex-direction" aria-expanded="false">
+                                    <svg aria-hidden="true">
+                                        <use href="assets/icons.svg#info"></use>
+                                    </svg>
+                                </button>
+                            </div>
+                            <select id="ctrl-flex-direction" class="control-select" data-parent-prop="flexDirection">
+                                <option value="row">row</option>
+                                <option value="row-reverse">row-reverse</option>
+                                <option value="column">column</option>
+                                <option value="column-reverse">column-reverse</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <div class="field-label-row">
+                                <label for="ctrl-flex-wrap" class="field-label">flex-wrap</label>
+                                <button type="button" class="info-btn" data-info="flex-wrap"
+                                    aria-label="Info about flex-wrap" aria-expanded="false">
+                                    <svg aria-hidden="true">
+                                        <use href="assets/icons.svg#info"></use>
+                                    </svg>
+                                </button>
+                            </div>
+                            <select id="ctrl-flex-wrap" class="control-select" data-parent-prop="flexWrap">
+                                <option value="nowrap">nowrap</option>
+                                <option value="wrap">wrap</option>
+                                <option value="wrap-reverse">wrap-reverse</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <div class="field-label-row">
+                                <label for="ctrl-justify-content" class="field-label">justify-content</label>
+                                <button type="button" class="info-btn" data-info="justify-content"
+                                    aria-label="Info about justify-content" aria-expanded="false">
+                                    <svg aria-hidden="true">
+                                        <use href="assets/icons.svg#info"></use>
+                                    </svg>
+                                </button>
+                            </div>
+                            <select id="ctrl-justify-content" class="control-select" data-parent-prop="justifyContent">
+                                <option value="flex-start">flex-start</option>
+                                <option value="center">center</option>
+                                <option value="flex-end">flex-end</option>
+                                <option value="space-between">space-between</option>
+                                <option value="space-around">space-around</option>
+                                <option value="space-evenly">space-evenly</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <div class="field-label-row">
+                                <label for="ctrl-align-items" class="field-label">align-items</label>
+                                <button type="button" class="info-btn" data-info="align-items"
+                                    aria-label="Info about align-items" aria-expanded="false">
+                                    <svg aria-hidden="true">
+                                        <use href="assets/icons.svg#info"></use>
+                                    </svg>
+                                </button>
+                            </div>
+                            <select id="ctrl-align-items" class="control-select" data-parent-prop="alignItems">
+                                <option value="stretch">stretch</option>
+                                <option value="flex-start">flex-start</option>
+                                <option value="center">center</option>
+                                <option value="flex-end">flex-end</option>
+                                <option value="baseline">baseline</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <div class="field-label-row">
+                                <label for="ctrl-align-content" class="field-label">align-content</label>
+                                <button type="button" class="info-btn" data-info="align-content"
+                                    aria-label="Info about align-content" aria-expanded="false">
+                                    <svg aria-hidden="true">
+                                        <use href="assets/icons.svg#info"></use>
+                                    </svg>
+                                </button>
+                            </div>
+                            <select id="ctrl-align-content" class="control-select" data-parent-prop="alignContent">
+                                <option value="stretch">stretch</option>
+                                <option value="flex-start">flex-start</option>
+                                <option value="center">center</option>
+                                <option value="flex-end">flex-end</option>
+                                <option value="space-between">space-between</option>
+                                <option value="space-around">space-around</option>
+                                <option value="space-evenly">space-evenly</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Card 2: Child Styles -->
+                <section id="panel-child" class="panel" role="tabpanel" aria-labelledby="tab-child">
+                    <header class="panel-header panel-header-stacked">
+                        <div class="panel-header-row">
+                            <h2 class="panel-title">Child Styles</h2>
+                            <span id="selected-badge" class="selected-pill">Selected: Item 3</span>
+                        </div>
+                        <p class="panel-hint">Click any item on canvas to inspect</p>
+                    </header>
+
+                    <fieldset id="child-fieldset" class="child-fieldset">
+                        <legend class="sr-only">Selected flex item properties</legend>
+
+                        <div class="control-grid">
+                            <div class="field">
+                                <div class="field-label-row">
+                                    <label for="ctrl-align-self" class="field-label">align-self</label>
+                                    <button type="button" class="info-btn" data-info="align-self"
+                                        aria-label="Info about align-self" aria-expanded="false">
+                                        <svg aria-hidden="true">
+                                            <use href="assets/icons.svg#info"></use>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <select id="ctrl-align-self" class="control-select">
+                                    <option value="auto">auto</option>
+                                    <option value="stretch">stretch</option>
+                                    <option value="flex-start">flex-start</option>
+                                    <option value="center">center</option>
+                                    <option value="flex-end">flex-end</option>
+                                    <option value="baseline">baseline</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <div class="field-label-row">
+                                    <label for="ctrl-order" class="field-label">order</label>
+                                    <button type="button" class="info-btn" data-info="order"
+                                        aria-label="Info about order" aria-expanded="false">
+                                        <svg aria-hidden="true">
+                                            <use href="assets/icons.svg#info"></use>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <input id="ctrl-order" type="number" step="1" class="control-input" value="0">
+                            </div>
+                        </div>
+
+                        <!-- Flex Shorthand Group -->
+                        <div class="field-group">
+                            <div class="field-label-row">
+                                <span class="field-label">flex</span>
+                                <button type="button" class="info-btn" data-info="flex"
+                                    aria-label="Info about flex shorthand" aria-expanded="false">
+                                    <svg aria-hidden="true">
+                                        <use href="assets/icons.svg#info"></use>
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <div class="flex-tri-grid">
+                                <div class="field">
+                                    <div class="field-label-row">
+                                        <label for="ctrl-flex-grow" class="field-label field-label-sm">flex-grow</label>
+                                        <button type="button" class="info-btn" data-info="flex-grow"
+                                            aria-label="Info about flex-grow" aria-expanded="false">
+                                            <svg aria-hidden="true">
+                                                <use href="assets/icons.svg#info"></use>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <input id="ctrl-flex-grow" type="number" min="0" step="1" class="control-input"
+                                        value="0">
+                                </div>
+
+                                <div class="field">
+                                    <div class="field-label-row">
+                                        <label for="ctrl-flex-shrink"
+                                            class="field-label field-label-sm">flex-shrink</label>
+                                        <button type="button" class="info-btn" data-info="flex-shrink"
+                                            aria-label="Info about flex-shrink" aria-expanded="false">
+                                            <svg aria-hidden="true">
+                                                <use href="assets/icons.svg#info"></use>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <input id="ctrl-flex-shrink" type="number" min="0" step="1" class="control-input"
+                                        value="1">
+                                </div>
+
+                                <div class="field field-basis">
+                                    <div class="field-label-row">
+                                        <label for="ctrl-flex-basis"
+                                            class="field-label field-label-sm">flex-basis</label>
+                                        <button type="button" class="info-btn" data-info="flex-basis"
+                                            aria-label="Info about flex-basis" aria-expanded="false">
+                                            <svg aria-hidden="true">
+                                                <use href="assets/icons.svg#info"></use>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <input id="ctrl-flex-basis" type="text" class="control-input" value="auto"
+                                        placeholder="auto, 120px, 30%" spellcheck="false" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item Content Tweak -->
+                        <div class="content-field">
+                            <div class="content-header">
+                                <div class="field-label-row">
+                                    <label for="ctrl-item-content" class="field-label field-label-ui">Item
+                                        Content</label>
+                                    <button type="button" class="info-btn" data-info="item-content"
+                                        aria-label="Info about item content" aria-expanded="false">
+                                        <svg aria-hidden="true">
+                                            <use href="assets/icons.svg#info"></use>
+                                        </svg>
+                                    </button>
+                                </div>
+
+                                <div class="segmented" role="group" aria-label="Quick content length">
+                                    <button type="button" class="segmented-btn is-active"
+                                        data-length="short">Short</button>
+                                    <button type="button" class="segmented-btn" data-length="medium">Medium</button>
+                                    <button type="button" class="segmented-btn" data-length="long">Long</button>
+                                </div>
+                            </div>
+                            <input id="ctrl-item-content" type="text" class="control-input" value="3" maxlength="80"
+                                autocomplete="off">
+                        </div>
+                    </fieldset>
+                </section>
+            </aside>
+        </main>
+
+        <!-- Ultra-Slim Minimal Footer -->
+        <footer class="footer">
+            <p>
+                <span class="footer-brand">FLEXIT</span>
+                <span class="footer-tagline"> - Interactive CSS Flexbox Playground</span>
+                <span aria-hidden="true"> • </span>
+                Crafted by Himanshu Tegyalwar
+            </p>
+        </footer>
+    </div>
+
+    <!-- Property Info Popover (Single Reusable Floating Card) -->
+    <div id="info-popover" class="info-popover" role="tooltip" hidden>
+        <div class="popover-caret" aria-hidden="true"></div>
+        <div class="popover-header">
+            <code id="popover-title" class="popover-title"></code>
+            <code id="popover-default" class="popover-default"></code>
+        </div>
+        <p id="popover-desc" class="popover-desc"></p>
+    </div>
+
+    <!-- Generated CSS Code Modal (Native Dialog) -->
+    <dialog id="code-modal" class="code-modal" aria-labelledby="code-modal-title">
+        <div class="modal-card">
+            <header class="modal-header">
+                <div class="modal-title-group">
+                    <svg class="icon icon-accent" aria-hidden="true">
+                        <use href="assets/icons.svg#code"></use>
+                    </svg>
+                    <h2 id="code-modal-title" class="modal-title">Generated CSS</h2>
+                </div>
+                <button id="close-code-modal" type="button" class="btn btn-icon" aria-label="Close code modal">
+                    <svg class="icon" aria-hidden="true">
+                        <use href="assets/icons.svg#close"></use>
+                    </svg>
+                </button>
+            </header>
+
+            <div class="modal-body">
+                <pre class="code-block"><code id="generated-css-output"></code></pre>
+            </div>
+
+            <footer class="modal-footer">
+                <span class="modal-note">Showing non-default rules only</span>
+                <button id="copy-css-btn" type="button" class="btn btn-primary">
+                    <svg class="icon" aria-hidden="true">
+                        <use href="assets/icons.svg#copy"></use>
+                    </svg>
+                    <span>Copy CSS</span>
+                </button>
+            </footer>
+        </div>
+    </dialog>
+
+    <!-- Toast Feedback -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+        <svg class="icon icon-toast" aria-hidden="true">
+            <use href="assets/icons.svg#check"></use>
+        </svg>
+        <span id="toast-message"></span>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
 </body>
 
 </html>
