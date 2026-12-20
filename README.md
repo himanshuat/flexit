@@ -1,55 +1,78 @@
-# FLEXIT
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/logo-light.svg">
+    <img alt="FLEXIT: Interactive CSS Flexbox Playground" src="assets/logo-dark.svg" width="100%">
+  </picture>
+</p>
 
-![Logo](img/logo.png)
+<p align="center">
+  An interactive, zero-dependency CSS Flexbox playground for visualizing container and item layout rules in real time.
+</p>
 
-A CSS flexbox playground that visualizes the workflow of CSS flexbox
+## Overview
 
-## Table of contents
-- [Why Flexit?](#why-flexit)
-- [UI](#ui)
-- [Technologies Used](#technologies-used)
-- [Usage](#usage)
-- [What I learned?](#what-i-learned)
-- [Coming Soon](#coming-soon)
+FLEXIT helps developers and learners experiment with CSS Flexbox visually without setup overhead. Inspect parent container alignment, tweak individual item sizing and order, toggle live axis guides, copy clean non-default CSS, and share exact configurations via URL.
 
-## Why Flexit?
-Flexit is built with an intension to help the beginners and some learners who face difficulty to understand the concept of flexbox. Flexit visualizes the working of flexbox and its behaviour when a certain property is applied or updated.
+## Features
 
-## UI
-|            Dark Mode                |              Light Mode               |
-|:-----------------------------------:|:-------------------------------------:|
-| ![Dark Mode](img/mode-dark.png)  | ![Light Mode](img/mode-light.png)  |
+- **Live Parent & Child Inspector:** Adjust `display`, `flex-direction`, `flex-wrap`, `justify-content`, `align-items`, and `align-content`, alongside per-item `align-self`, `order`, `flex-grow`, `flex-shrink`, and `flex-basis` (`auto`, `px`, `%`, `rem`, or `0`).
+- **Direction-Aware Axis Guides:** Optional `Show Axes` overlay that tracks Main and Cross axis directions dynamically as `flex-direction` changes.
+- **Layout Presets:** One-click starter layouts for Perfect Center, Navbar, Sidebar, and Wrapping Cards.
+- **Per-Item Content Controls:** Edit any item's label directly or toggle `Short`, `Medium`, and `Long` presets to inspect wrapping, shrinking, and baseline alignment.
+- **Inline Property Info:** Accessible popovers on every control with concise descriptions and CSS defaults.
+- **Clean CSS Export:** Native `<dialog>` code modal displaying only non-default CSS rules with syntax highlighting and one-click copy.
+- **Shareable URLs:** Encodes non-default playground configurations into query parameters with safe validation on load.
+- **Cohesive Light & Dark Modes:** Unified Warm Charcoal and Terracotta palette with system-preference detection and `localStorage` persistence.
+- **Accessible & Responsive:** Keyboard-navigable controls, FLIP layout animations respecting `prefers-reduced-motion`, and tailored layouts for desktop, tablet, and mobile screens.
 
-## Technologies used
-![HTML](https://img.icons8.com/color/48/000000/html-5--v1.png)
-![CSS](https://img.icons8.com/color/48/000000/css3.png)
-![JS](https://img.icons8.com/color/48/000000/javascript--v2.png)
+## Tech Stack
 
-## Usage
-1. **Theme:** The icon on top-left side of browser changes the theme of playground is switched to light from dark and vice-verse. The browser renders the app in dark mode if you prefer dark mode or it renders in light mode. But you always have the ability to switch it as per your convinience.
+- **HTML5:** Semantic landmarks, native `<dialog>`, and external SVG sprite icons.
+- **CSS3:** Custom properties, CSS Grid/Flexbox layouts, and zero external CSS frameworks.
+- **JavaScript (ES Modules):** Modular vanilla JS with zero runtime dependencies or build step.
 
-2. **Select:** To select a certain flex-item, just click on it.
+## Project Structure
 
-3. **Add Child:** On clicking the *Add Child* button, a new child item is added to flex container.
+```text
+flexit/
+├── index.html
+├── README.md
+├── assets/
+│   ├── chevron.svg
+│   ├── favicon.svg
+│   ├── icons.svg
+│   ├── logo-dark.svg
+│   ├── logo-light.svg
+│   └── og-preview.png
+├── css/
+│   └── styles.css
+└── js/
+    ├── codegen.js
+    ├── data.js
+    ├── main.js
+    ├── renderer.js
+    └── state.js
+```
 
-4. **Remove Child:** The selected item is removed from DOM when *Remove Child* button is clicked and a random flex-item is selected from the existing flex-items.
+## Getting Started
 
-5. **Full Screen/Normal Screen:** Click on *Full Screen* button to open app in full screen mode and click *Normal Screen* to exit full screen mode.
+Because FLEXIT uses native ES modules and an external SVG sprite (`assets/icons.svg`), serve the root directory with any local HTTP server:
 
-6. **Parent Styles:** Update/change parent properties according to your choice and the choosen property is applied to flex container and it changes accordingly.
+```bash
+# Clone the repository
+git clone [https://github.com/](https://github.com/)<your-username>/flexit.git
+cd flexit
 
-6. **Child Styles:** Update/change child properties according to your choice and the choosen property is applied to selected flex-tem.
+# Serve locally with Python
+python3 -m http.server 8000
 
-## What I learned
-While working on this project I got to learn a lot new things.
-1. Using Custom Scrollbars
-2. Switching Theme
-3. Opening window in fullscreen mode.
-4. Behaviour of ```this``` in regular functions and arrow functions.
+# Or serve locally with Node.js
+npx serve .
+```
 
-## Coming Soon
-- [ ] Code Generation
-- [ ] Tooltips for all properties
-- [ ] Undo/Redo actions
-- [ ] Render tips and tricks about Flexbox while loading
-- [ ] Render theme according to time
+Open `http://localhost:8000` in your browser.
+
+## Author
+
+Crafted by **Himanshu Tegyalwar**.

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 180" fill="none">
+  <defs>
+    <pattern id="dots-light" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1C1917" fill-opacity="0.1" />
+    </pattern>
+  </defs>
+
+  <rect x="1" y="1" width="798" height="178" rx="16" fill="#FAF9F6" stroke="#E7E2DA" stroke-width="2" />
+  <rect x="2" y="2" width="796" height="176" rx="15" fill="url(#dots-light)" />
+
+  
+  <g transform="translate(212, 48)">
+    <rect width="84" height="84" rx="18" fill="#FFFFFF" stroke="#D6D0C6" stroke-width="2" />
+    <rect x="17" y="17" width="16.5" height="50" rx="4.5" fill="#C2410C" />
+    <rect x="38.5" y="17" width="28.5" height="16.5" rx="4.5" fill="#C2410C" />
+    <rect x="38.5" y="38.5" width="21" height="16.5" rx="4.5" fill="#C2410C" fill-opacity="0.6" />
+  </g>
+
+  
+  <text x="320" y="96" fill="#1C1917" font-family="&#39;Plus Jakarta Sans&#39;, system-ui, -apple-system, &#39;Segoe UI&#39;, sans-serif" font-size="44" font-weight="700" letter-spacing="-1">FLEXIT</text>
+  <text x="322" y="124" fill="#57534E" font-family="&#39;JetBrains Mono&#39;, ui-monospace, SFMono-Regular, monospace" font-size="14" font-weight="500">Interactive CSS Flexbox Playground</text>
+</svg>
